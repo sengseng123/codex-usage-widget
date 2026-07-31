@@ -1,0 +1,66 @@
+{
+  "name": "codex-usage-widget",
+  "version": "1.0.1",
+  "description": "Windows desktop widget for local Codex usage events",
+  "main": "dist/main/main.js",
+  "private": true,
+  "author": "Codex",
+  "license": "MIT",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build:icon": "node scripts/build-icon.mjs",
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/copy-static.mjs && node scripts/build-icon.mjs",
+    "test": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/copy-static.mjs && node scripts/build-icon.mjs && node --test dist/test/*.test.js",
+    "start": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/copy-static.mjs && node scripts/build-icon.mjs && electron .",
+    "pack:win": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/copy-static.mjs && node scripts/build-icon.mjs && electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "sharp": "latest",
+    "typescript": "latest"
+  },
+  "build": {
+    "appId": "local.codex.usagewidget",
+    "productName": "Codex 用量",
+    "electronVersion": "43.2.0",
+    "npmRebuild": false,
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Codex-Usage-Widget-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Codex 用量"
+    },
+    "portable": {
+      "artifactName": "Codex-Usage-Widget-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codex 用量</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="widget" id="widget">
+      <header class="titlebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>CODEX 用量</span>
+        </div>
+        <div class="work-pill" id="workPill" data-state="idle">
+          <span aria-hidden="true"></span>
+          <strong id="workStatus">空闲</strong>
+        </div>
+        <div class="window-actions">
+          <button id="pinButton" class="icon-button" type="button" aria-label="切换始终置顶" title="始终置顶">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-2.2 1.1-2.7 2.7.7 3.5-1.4 1.4-3.8-3.8-4.3 4.3-1.4-1.4 4.3-4.3-3.8-3.8 1.4-1.4 3.5.7L13 6.2 14 4Z"/></svg>
+          </button>
+          <button id="hideButton" class="icon-button" type="button" aria-label="隐藏到托盘" title="隐藏到托盘">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v2H5z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="summary">
+        <div class="ring-wrap">
+          <div class="usage-ring" id="usageRing">
+            <div class="ring-center">
+              <strong id="usedPercent">--</strong>
+              <span>已使用</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="primary-info">
+          <div class="sync-line">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">正在读取用量</span>
+          </div>
+          <div class="remaining-line">
+            <strong id="remainingPercent">--</strong>
+            <span>剩余</span>
+          </div>
+          <div class="reset-line">
+            <span id="windowLabel">额度窗口</span>
+            <span class="divider">·</span>
+            <span id="resetCountdown">--</span>
+          </div>
+          <div class="credit-pill" id="creditPill">正在同步 Credits</div>
+        </div>
+      </section>
+
+      <section class="details" id="details" aria-hidden="true">
+        <div class="details-grid">
+          <div class="metric">
+            <span>输入</span>
+            <strong id="inputTokens">--</strong>
+          </div>
+          <div class="metric">
+            <span>缓存输入</span>
+            <strong id="cachedTokens">--</strong>
+          </div>
+          <div class="metric">
+            <span>输出</span>
+            <strong id="outputTokens">--</strong>
+          </div>
+        </div>
+        <div class="secondary-limit hidden" id="secondaryLimit">
+          <div>
+            <span id="secondaryLabel">其他额度</span>
+            <strong id="secondaryPercent">--</strong>
+          </div>
+          <div class="mini-track"><span id="secondaryBar"></span></div>
+        </div>
+        <div class="appearance-controls">
+          <label class="color-control">
+            <span>主题</span>
+            <span class="color-input-wrap">
+              <input id="themeColor" type="color" value="#65e5c6" aria-label="主题颜色" />
+            </span>
+          </label>
+          <label class="opacity-control">
+            <span>透明度</span>
+            <input id="surfaceOpacity" type="range" min="55" max="100" value="88" aria-label="背景透明度" />
+            <output id="opacityValue">88%</output>
+          </label>
+        </div>
+        <div class="detail-footer">
+          <span id="updatedAt">尚未同步</span>
+          <button id="dashboardButton" type="button">官方面板 ↗</button>
+        </div>
+      </section>
+
+      <button id="expandButton" class="expand-button" type="button" aria-expanded="false" aria-label="展开详情">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5 1.4 1.4-6.4 6.4-6.4-6.4L7 9.5Z"/></svg>
+      </button>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
